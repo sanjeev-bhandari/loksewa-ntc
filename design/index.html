@@ -1,0 +1,1460 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3efe5">
+  <title>LokSewa Path — NTC Level 7 design prototype</title>
+  <meta name="description" content="An interactive product design prototype for LokSewa Path, focused on the NTC Level 7 Telecom Engineer (Electronics & Communication) exam.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23AE2337'/%3E%3Cpath d='M14 48h10V38h13V27h14' fill='none' stroke='%23FFF8EF' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='51' cy='20' r='5' fill='%23FFF8EF'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 19h4v-4h5v-5h7"/><circle cx="20" cy="6" r="2"/>
+    </symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 21 12 9l4 12"/><path d="M9.5 16h5"/><path d="M7.2 7.2a6.8 6.8 0 0 1 9.6 0"/><path d="M4.5 4.5a10.6 10.6 0 0 1 15 0"/>
+    </symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>
+    </symbol>
+    <symbol id="i-database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/><path d="M4.5 11.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/>
+    </symbol>
+    <symbol id="i-network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="M10.7 7.1 6.3 15.8M13.3 7.1l4.4 8.7M7.4 18h9.2"/>
+    </symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/>
+    </symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/>
+    </symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 5-5 2.2 2.2-5 5-2.2Z"/>
+    </symbol>
+    <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="m9 13 2 2 4-4"/>
+    </symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="8" r="3.5"/><path d="M4.5 21c.8-4 3.7-6 7.5-6s6.7 2 7.5 6"/>
+    </symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 9a6 6 0 0 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/>
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 12h16"/><path d="m14 6 6 6-6 6"/>
+    </symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 12H4"/><path d="m10 6-6 6 6 6"/>
+    </symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m9 5 7 7-7 7"/>
+    </symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m15 5-7 7 7 7"/>
+    </symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m5 9 7 7 7-7"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+    </symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3c1.5 3.5-.8 5.3-.8 7.4 0 1.3.8 2.3 2 2.6 0-1.6.8-2.7 1.8-3.6 1.8 1.8 2.7 3.8 2.7 6A5.7 5.7 0 0 1 12 21a5.7 5.7 0 0 1-5.7-5.7c0-4.4 3.6-7.8 5.7-12.3Z"/>
+    </symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19v17H7.5A2.5 2.5 0 0 0 5 21.5v-17Z"/><path d="M5 21.5A2.5 2.5 0 0 1 7.5 19H19"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m4 12 5 5L20 6"/>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 5l14 14M19 5 5 19"/>
+    </symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4V4.5Z"/>
+    </symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M8 14h2M14 14h2M8 17h2M14 17h2"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m8 5 11 7-11 7V5Z"/>
+    </symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8L11 3Z"/><path d="M19 17l.7 2.3L22 20l-2.3.7L19 23l-.7-2.3L16 20l2.3-.7L19 17Z"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/>
+    </symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.4 3.7 5.4 3.7 9s-1.2 6.6-3.7 9c-2.5-2.4-3.7-5.4-3.7-9S9.5 5.4 12 3Z"/>
+    </symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>
+    </symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5v2a3 3 0 0 0 3 3"/><path d="M16 6h3v2a3 3 0 0 1-3 3"/><path d="M12 13v4M8 21h8M9 17h6"/>
+    </symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6M20 16v-2"/>
+    </symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/>
+    </symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/>
+    </symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6M12 2v3"/>
+    </symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 14v-2a8 8 0 0 1 16 0v2"/><path d="M4 14h3v6H5a1 1 0 0 1-1-1v-5ZM20 14h-3v6h2a1 1 0 0 0 1-1v-5Z"/>
+    </symbol>
+    <symbol id="i-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/>
+    </symbol>
+    <symbol id="i-alert-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><path d="M12 7v6"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/>
+    </symbol>
+    <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.6 6.6-4.2M8.7 13.4l6.6 4.2"/>
+    </symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3v18M5 6h14"/><path d="m5 6-3 7h6L5 6Z"/><path d="m19 6-3 7h6l-3-7Z"/><path d="M8 21h8"/>
+    </symbol>
+    <symbol id="i-lightbulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18h6"/><path d="M10 21h4"/><path d="M8.5 14.5a6 6 0 1 1 7 0c-.9.7-1.5 1.5-1.5 2.5h-4c0-1-.6-1.8-1.5-2.5Z"/>
+    </symbol>
+    <symbol id="i-newspaper" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 5h13a2 2 0 0 1 2 2v12H6a2 2 0 0 1-2-2V5Z"/><path d="M19 9h1a1 1 0 0 1 1 1v7a2 2 0 0 1-2 2"/><path d="M7 8h7M7 12h7M7 16h4"/>
+    </symbol>
+    <symbol id="i-language" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 5h9M7.5 3v2M10 5c0 4-2.5 7-6 9"/><path d="M5 9c1.2 2.4 3.2 4.2 6 5"/><path d="m13 21 3.5-9 3.5 9"/><path d="M14.5 18h4"/>
+    </symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+    </symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>
+    </symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 21V4"/><path d="M5 5h11l-2 4 2 4H5"/>
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3 20 6v5c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.3 2.3 4.7-4.6"/>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 15.2A8.5 8.5 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"/>
+    </symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 5v14M15 5v14"/>
+    </symbol>
+    <symbol id="i-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-.8.6-1.7 1-1.7 2.2"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/>
+    </symbol>
+  </svg>
+
+  <div class="review-shell">
+    <aside class="rail" aria-label="Design review controls">
+      <div class="rail__brand">
+        <span class="brand-mark"><svg aria-hidden="true"><use href="#i-mark"></use></svg></span>
+        <div>
+          <h1>LokSewa Path</h1>
+          <p>NTC Level 7 · design v0.3</p>
+        </div>
+      </div>
+
+      <div>
+        <p class="rail__label">Screens</p>
+        <nav class="screen-list" aria-label="Prototype screens">
+          <button type="button" class="screen-link is-active" data-go="home" aria-current="page">
+            <span class="num">01</span><span><strong>Home</strong><small>NTC daily study desk</small></span>
+          </button>
+          <button type="button" class="screen-link" data-go="explore">
+            <span class="num">02</span><span><strong>Explore</strong><small>Tracks &amp; syllabus</small></span>
+          </button>
+          <button type="button" class="screen-link" data-go="practice">
+            <span class="num">03</span><span><strong>Practice</strong><small>Drills &amp; weak spots</small></span>
+          </button>
+          <button type="button" class="screen-link" data-go="quiz" data-start-quiz>
+            <span class="num">04</span><span><strong>Question player</strong><small>Objective MCQ</small></span>
+          </button>
+          <button type="button" class="screen-link" data-go="written">
+            <span class="num">05</span><span><strong>Written practice</strong><small>Short-answer drill</small></span>
+          </button>
+          <button type="button" class="screen-link" data-go="tests">
+            <span class="num">06</span><span><strong>Mock tests</strong><small>Paper I &amp; II</small></span>
+          </button>
+          <button type="button" class="screen-link" data-go="affairs">
+            <span class="num">07</span><span><strong>Current affairs</strong><small>Telecom &amp; tech</small></span>
+          </button>
+          <button type="button" class="screen-link" data-go="profile">
+            <span class="num">08</span><span><strong>Profile</strong><small>Progress &amp; plan</small></span>
+          </button>
+          <button type="button" class="screen-link" data-go="result">
+            <span class="num">09</span><span><strong>Test result</strong><small>Paper II analysis</small></span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="rail__system">
+        <p class="rail__label">Visual direction</p>
+        <div class="swatches" aria-label="Core palette">
+          <span class="swatch"><i style="background:#f3efe5"></i><span>Paper</span></span>
+          <span class="swatch"><i style="background:#17212b"></i><span>Ink</span></span>
+          <span class="swatch"><i style="background:#ae2337"></i><span>Crimson</span></span>
+          <span class="swatch"><i style="background:#b4862f"></i><span>Gold</span></span>
+          <span class="swatch"><i style="background:#2c6b50"></i><span>Forest</span></span>
+        </div>
+        <div class="type-specimen">
+          <div class="type-specimen__row"><span class="aa">Aa</span><span class="ui">Manrope</span></div>
+          <div class="type-specimen__row"><span class="np">नेपाल टेलिकम</span><small>Fraunces · Mukta</small></div>
+        </div>
+      </div>
+
+      <div class="rail__note">
+        <p>“The study desk, not the arcade.”</p>
+        <span>Design principle</span>
+      </div>
+
+      <div class="rail__footer">
+        <button type="button" class="theme-toggle" id="themeToggle">
+          <span style="display:flex;align-items:center;gap:8px">
+            <svg aria-hidden="true"><use href="#i-moon" id="themeIcon"></use></svg>
+            <span id="themeLabel">Night study mode</span>
+          </span>
+          <span class="theme-switch" aria-hidden="true"><i></i></span>
+        </button>
+        <p class="rail__fine">Interactive HTML prototype. Demo content. Android build follows after design sign-off.</p>
+      </div>
+    </aside>
+
+    <main class="stage">
+      <header class="stage__top">
+        <div class="stage__crumb">LokSewa Path <span>/</span> <strong>NTC Level 7</strong></div>
+        <div class="stage__meta"><span class="live-dot"></span> Interactive prototype <span class="stage__chip">ANDROID FIRST</span></div>
+      </header>
+
+      <div class="device-wrap">
+        <div class="device">
+          <div class="device__screen">
+            <div class="app" id="app" data-theme="light">
+              <script>
+                try {
+                  var earlyTheme = new URLSearchParams(window.location.search).get('theme') || window.localStorage.getItem('loksewa-theme');
+                  if (earlyTheme === 'dark' || earlyTheme === 'light') document.getElementById('app').dataset.theme = earlyTheme;
+                } catch (error) { /* preview-safe */ }
+              </script>
+              <div class="statusbar" aria-hidden="true">
+                <span>9:41</span>
+                <span class="status-icons">
+                  <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor" aria-hidden="true"><rect x="0" y="7" width="2.4" height="4" rx="0.6"/><rect x="4" y="5.2" width="2.4" height="5.8" rx="0.6"/><rect x="8" y="3.2" width="2.4" height="7.8" rx="0.6"/><rect x="12" y="1.2" width="2.4" height="9.8" rx="0.6"/></svg>
+                  <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M1.2 4.2a9.1 9.1 0 0 1 12.6 0"/><path d="M3.6 6.6a5.7 5.7 0 0 1 7.8 0"/><path d="M6 8.9a2.3 2.3 0 0 1 3 0"/><circle cx="7.5" cy="10" r="0.8" fill="currentColor" stroke="none"/></svg>
+                  <svg width="22" height="11" viewBox="0 0 22 11" fill="none" aria-hidden="true"><rect x="0.5" y="0.5" width="18" height="10" rx="2.6" stroke="currentColor" opacity="0.5"/><rect x="2.2" y="2.2" width="13" height="6.6" rx="1.2" fill="currentColor"/><path d="M20.3 4v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.5"/></svg>
+                </span>
+              </div>
+
+              <main class="screens" id="screens">
+                <!-- ================================================== HOME -->
+                <section class="screen is-active" id="screen-home" data-screen="home" tabindex="-1" aria-label="Home">
+                  <div class="screen__scroll">
+                    <div class="home-head">
+                      <div class="wordmark">
+                        <span class="wordmark__mark"><svg class="icon" aria-hidden="true"><use href="#i-mark"></use></svg></span>
+                        <span class="wordmark__copy">
+                          <span class="wordmark__name">LokSewa Path</span>
+                          <span class="wordmark__track">NTC Level 7</span>
+                        </span>
+                      </div>
+                      <div class="bell-wrap">
+                        <button type="button" class="icon-btn" aria-label="Notifications" data-toast="You are all caught up.">
+                          <svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg>
+                        </button>
+                        <span class="bell-dot" aria-hidden="true"></span>
+                      </div>
+                    </div>
+
+                    <div class="greeting">
+                      <div class="greeting__top">
+                        <p class="greeting__date">Mangsir 23, 2083 · Wednesday</p>
+                        <span class="streak-pill"><svg class="icon" aria-hidden="true"><use href="#i-flame"></use></svg>18-day streak</span>
+                      </div>
+                      <h1>Namaste, Sanjeev.</h1>
+                      <p class="greeting__sub">Two papers. One clear plan for today.</p>
+                    </div>
+
+                    <article class="hero">
+                      <svg class="hero__signal" viewBox="0 0 200 200" aria-hidden="true">
+                        <circle cx="100" cy="100" r="34"/>
+                        <circle cx="100" cy="100" r="62"/>
+                        <circle cx="100" cy="100" r="90"/>
+                        <circle class="dot" cx="100" cy="100" r="3.5"/>
+                        <path d="M100 100 154 46M100 100 46 154"/>
+                      </svg>
+                      <div class="hero__top">
+                        <span class="hero__tag"><svg class="icon" aria-hidden="true"><use href="#i-signal"></use></svg>NTC Level 7</span>
+                        <span class="hero__year">2084</span>
+                      </div>
+                      <h2>Telecom Engineer</h2>
+                      <p class="hero__sub">Electronics · Paper I &amp; II</p>
+                      <div class="hero__metrics">
+                        <div class="hero__count">
+                          <span class="hero__num">268</span>
+                          <span class="hero__days">days<br>to target</span>
+                        </div>
+                        <div class="ring" aria-label="Syllabus coverage 42 percent">
+                          <svg viewBox="0 0 68 68" aria-hidden="true">
+                            <circle cx="34" cy="34" r="28" fill="none" stroke="rgba(252,247,236,.14)" stroke-width="4"/>
+                            <circle cx="34" cy="34" r="28" fill="none" stroke="#d8b16a" stroke-width="4" stroke-linecap="round" stroke-dasharray="175.93" stroke-dashoffset="102.04"/>
+                          </svg>
+                          <span class="ring__text"><b>42%</b><small>Syllabus</small></span>
+                        </div>
+                      </div>
+                      <button type="button" class="hero__cta" data-go="practice">
+                        Resume today's study
+                        <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+                      </button>
+                    </article>
+
+                    <div class="quick-grid" aria-label="Shortcuts">
+                      <button type="button" class="quick" data-go="practice">
+                        <span class="quick__icon"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg></span>
+                        <span>Practice</span>
+                      </button>
+                      <button type="button" class="quick" data-go="tests">
+                        <span class="quick__icon"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"></use></svg></span>
+                        <span>Mocks</span>
+                      </button>
+                      <button type="button" class="quick" data-go="written">
+                        <span class="quick__icon"><svg class="icon" aria-hidden="true"><use href="#i-pen"></use></svg></span>
+                        <span>Written</span>
+                      </button>
+                      <button type="button" class="quick" data-go="explore">
+                        <span class="quick__icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></span>
+                        <span>Syllabus</span>
+                      </button>
+                    </div>
+
+                    <div class="section-head">
+                      <h2>Today's focus</h2>
+                      <span class="meta"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>18 min</span>
+                    </div>
+                    <article class="card focus-card">
+                      <div class="focus__top">
+                        <span class="tag tag--gold">Paper II · Written</span>
+                        <span class="focus__time"><svg class="icon" aria-hidden="true"><use href="#i-pen"></use></svg>5 marks</span>
+                      </div>
+                      <h3>Analog &amp; digital communication</h3>
+                      <p class="focus__sub">Paper II · Unit 5</p>
+                      <div class="focus__bar"><span style="width:58%"></span></div>
+                      <div class="focus__foot">
+                        <span>AI review + model answer</span>
+                        <button type="button" class="btn btn--primary btn--sm" data-go="written">Write answer</button>
+                      </div>
+                    </article>
+
+                    <div class="section-head">
+                      <h2>Telecom &amp; tech briefing</h2>
+                      <button type="button" data-go="affairs">See all <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+                    </div>
+                    <div class="article-list">
+                      <button type="button" class="article-row" data-go="affairs">
+                        <span class="article-date"><b>23</b><span>Mangsir</span></span>
+                        <span class="article-body">
+                          <span class="article-cat">Policy</span>
+                          <span class="article-title">Spectrum, licensing and 5G: the terms every NTC aspirant should know</span>
+                        </span>
+                        <span class="article-arrow"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></span>
+                      </button>
+                      <button type="button" class="article-row" data-go="affairs">
+                        <span class="article-date"><b>22</b><span>Mangsir</span></span>
+                        <span class="article-body">
+                          <span class="article-cat">NTC</span>
+                          <span class="article-title">Quality-of-service rules, in plain language</span>
+                        </span>
+                        <span class="article-arrow"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></span>
+                      </button>
+                      <button type="button" class="article-row" data-go="affairs">
+                        <span class="article-date"><b>21</b><span>Mangsir</span></span>
+                        <span class="article-body">
+                          <span class="article-cat">Security</span>
+                          <span class="article-title">Cyber-security Bill: five provisions telecom engineers should track</span>
+                        </span>
+                        <span class="article-arrow"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></span>
+                      </button>
+                    </div>
+                    <p class="home-footnote"><span class="np">लोकसेवा पथ</span> · NTC Level 7 · demo content</p>
+                  </div>
+                </section>
+
+                <!-- ================================================== EXPLORE -->
+                <section class="screen" id="screen-explore" data-screen="explore" tabindex="-1" aria-label="Explore NTC Level 7 tracks">
+                  <div class="screen__scroll">
+                    <div class="page-head">
+                      <p class="eyebrow">NTC Level 7</p>
+                      <h1>Choose your stream.</h1>
+                      <p>Two papers, one target. Pick the stream you're sitting for, then study the exact syllabus.</p>
+                    </div>
+
+                    <label class="search" for="pathSearch">
+                      <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+                      <input id="pathSearch" type="search" placeholder="Search papers, subjects, topics" autocomplete="off">
+                    </label>
+
+                    <div class="chip-row" role="group" aria-label="Filter by NTC track">
+                      <button type="button" class="chip is-active" data-filter-exam="all">All tracks</button>
+                      <button type="button" class="chip" data-filter-exam="electronics">Electronics</button>
+                      <button type="button" class="chip" data-filter-exam="computer">Computer</button>
+                      <button type="button" class="chip" data-filter-exam="electrical">Electrical</button>
+                      <button type="button" class="chip" data-filter-exam="civil">Civil</button>
+                      <button type="button" class="chip" data-filter-exam="mechanical">Mechanical</button>
+                    </div>
+
+                    <div class="path-list" id="pathList">
+                      <button type="button" class="path-card path-card--active" data-path-exam="electronics" data-path-name="telecom engineer electronics communication signals">
+                        <span class="path-emblem path-emblem--blue">EC</span>
+                        <span class="path-body">
+                          <h3>Telecom Engineer (Electronics)</h3>
+                          <span class="path-sub">Electronics &amp; Communication · Level 7</span>
+                          <span class="path-meta">2 papers · 14 units · 720 preparing <span class="path-active">Your track</span></span>
+                        </span>
+                        <span class="path-arrow"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></span>
+                      </button>
+
+                      <button type="button" class="path-card" data-path-exam="computer" data-path-name="telecom engineer computer computer engineering it">
+                        <span class="path-emblem path-emblem--crimson">CE</span>
+                        <span class="path-body">
+                          <h3>Telecom Engineer (Computer)</h3>
+                          <span class="path-sub">Computer Engineering · Level 7</span>
+                          <span class="path-meta">2 papers · 11 subjects · 1.8k preparing</span>
+                        </span>
+                        <span class="path-arrow"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></span>
+                      </button>
+
+                      <button type="button" class="path-card" data-path-exam="electrical" data-path-name="telecom engineer electrical">
+                        <span class="path-emblem path-emblem--green">EE</span>
+                        <span class="path-body">
+                          <h3>Telecom Engineer (Electrical)</h3>
+                          <span class="path-sub">Electrical Engineering · Level 7</span>
+                          <span class="path-meta">2 papers · 9 subjects · 430 preparing</span>
+                        </span>
+                        <span class="path-arrow"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></span>
+                      </button>
+
+                      <button type="button" class="path-card" data-path-exam="civil" data-path-name="telecom engineer civil">
+                        <span class="path-emblem path-emblem--gold">CV</span>
+                        <span class="path-body">
+                          <h3>Telecom Engineer (Civil)</h3>
+                          <span class="path-sub">Civil Engineering · Level 7</span>
+                          <span class="path-meta">2 papers · 8 subjects · 290 preparing</span>
+                        </span>
+                        <span class="path-arrow"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></span>
+                      </button>
+
+                      <button type="button" class="path-card" data-path-exam="mechanical" data-path-name="telecom engineer mechanical">
+                        <span class="path-emblem path-emblem--blue">ME</span>
+                        <span class="path-body">
+                          <h3>Telecom Engineer (Mechanical)</h3>
+                          <span class="path-sub">Mechanical Engineering · Level 7</span>
+                          <span class="path-meta">2 papers · 8 subjects · 210 preparing</span>
+                        </span>
+                        <span class="path-arrow"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></span>
+                      </button>
+                    </div>
+                    <p class="empty-paths" id="pathEmpty" hidden>No track matches that search. Try a broader term.</p>
+
+                    <div class="section-head">
+                      <h2>Paper I · General</h2>
+                      <span class="meta">5 units · 100 marks</span>
+                    </div>
+                    <div class="subject-grid">
+                      <button type="button" class="subject" data-toast="Opening General Awareness and Contemporary Issues.">
+                        <span class="subject__icon"><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg></span>
+                        <h3>General Awareness</h3>
+                        <p>30 MCQs · 48%</p>
+                        <span class="subject__bar"><span style="width:48%"></span></span>
+                      </button>
+                      <button type="button" class="subject" data-toast="Opening Mathematics &amp; Statistics.">
+                        <span class="subject__icon"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg></span>
+                        <h3>Mathematics &amp; Statistics</h3>
+                        <p>20 MCQs · 44%</p>
+                        <span class="subject__bar"><span style="width:44%"></span></span>
+                      </button>
+                      <button type="button" class="subject" data-toast="Opening General Management &amp; Marketing.">
+                        <span class="subject__icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></span>
+                        <h3>Management &amp; Marketing</h3>
+                        <p>7 topics · 38%</p>
+                        <span class="subject__bar"><span style="width:38%"></span></span>
+                      </button>
+                      <button type="button" class="subject" data-toast="Opening Project &amp; Financial Management.">
+                        <span class="subject__icon"><svg class="icon" aria-hidden="true"><use href="#i-scale"></use></svg></span>
+                        <h3>Project &amp; Financial</h3>
+                        <p>6 topics · 31%</p>
+                        <span class="subject__bar"><span style="width:31%"></span></span>
+                      </button>
+                      <button type="button" class="subject" data-toast="Opening Institutional Knowledge &amp; Laws.">
+                        <span class="subject__icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span>
+                        <h3>Institutional &amp; Laws</h3>
+                        <p>15 laws · 22%</p>
+                        <span class="subject__bar"><span style="width:22%"></span></span>
+                      </button>
+                    </div>
+
+                    <div class="section-head">
+                      <h2>Paper II · Technical</h2>
+                      <span class="meta">9 units · 100 marks</span>
+                    </div>
+                    <div class="subject-grid">
+                      <button type="button" class="subject" data-toast="Opening Electronic Devices and Circuit.">
+                        <span class="subject__icon"><svg class="icon" aria-hidden="true"><use href="#i-chip"></use></svg></span>
+                        <h3>Electronic Devices</h3>
+                        <p>12 topics · 52%</p>
+                        <span class="subject__bar"><span style="width:52%"></span></span>
+                      </button>
+                      <button type="button" class="subject" data-toast="Opening Electromagnetic Field and Waves.">
+                        <span class="subject__icon"><svg class="icon" aria-hidden="true"><use href="#i-signal"></use></svg></span>
+                        <h3>EM Field &amp; Waves</h3>
+                        <p>9 topics · 38%</p>
+                        <span class="subject__bar"><span style="width:38%"></span></span>
+                      </button>
+                      <button type="button" class="subject" data-toast="Opening Control System.">
+                        <span class="subject__icon"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg></span>
+                        <h3>Control Systems</h3>
+                        <p>6 topics · 41%</p>
+                        <span class="subject__bar"><span style="width:41%"></span></span>
+                      </button>
+                      <button type="button" class="subject" data-toast="Opening Signal Analysis and Processing.">
+                        <span class="subject__icon"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg></span>
+                        <h3>Signal Analysis</h3>
+                        <p>10 topics · 35%</p>
+                        <span class="subject__bar"><span style="width:35%"></span></span>
+                      </button>
+                      <button type="button" class="subject" data-toast="Opening Analog and Digital Communications.">
+                        <span class="subject__icon"><svg class="icon" aria-hidden="true"><use href="#i-network"></use></svg></span>
+                        <h3>Analog &amp; Digital Comm.</h3>
+                        <p>12 topics · 29%</p>
+                        <span class="subject__bar"><span style="width:29%"></span></span>
+                      </button>
+                      <button type="button" class="subject" data-toast="Opening Telecommunications and Advanced Communications.">
+                        <span class="subject__icon"><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg></span>
+                        <h3>Telecommunications</h3>
+                        <p>15 topics · 22%</p>
+                        <span class="subject__bar"><span style="width:22%"></span></span>
+                      </button>
+                      <button type="button" class="subject" data-toast="Opening Optical and Wireless Communication.">
+                        <span class="subject__icon"><svg class="icon" aria-hidden="true"><use href="#i-signal"></use></svg></span>
+                        <h3>Optical &amp; Wireless</h3>
+                        <p>10 topics · 18%</p>
+                        <span class="subject__bar"><span style="width:18%"></span></span>
+                      </button>
+                      <button type="button" class="subject" data-toast="Opening Basic Electricity.">
+                        <span class="subject__icon"><svg class="icon" aria-hidden="true"><use href="#i-lightbulb"></use></svg></span>
+                        <h3>Basic Electricity</h3>
+                        <p>8 topics · 44%</p>
+                        <span class="subject__bar"><span style="width:44%"></span></span>
+                      </button>
+                      <button type="button" class="subject" data-toast="Opening Information and Communications Technology.">
+                        <span class="subject__icon"><svg class="icon" aria-hidden="true"><use href="#i-terminal"></use></svg></span>
+                        <h3>ICT</h3>
+                        <p>8 topics · 33%</p>
+                        <span class="subject__bar"><span style="width:33%"></span></span>
+                      </button>
+                    </div>
+
+                    <div class="section-head">
+                      <h2>Free library</h2>
+                      <button type="button" data-toast="The full NTC library is planned for the Android build.">Browse <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+                    </div>
+                    <div class="hscroll">
+                      <button type="button" class="library-card" data-toast="Opening the NTC Level 7 Electronics syllabus.">
+                        <span class="library-icon"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span>
+                        <span class="tag tag--neutral">PDF</span>
+                        <h3>NTC Electronics syllabus</h3>
+                        <p>Updated this cycle</p>
+                      </button>
+                      <button type="button" class="library-card" data-toast="Opening the 2083 Electronics Paper II question.">
+                        <span class="library-icon"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"></use></svg></span>
+                        <span class="tag tag--neutral">Paper II</span>
+                        <h3>2083 old question</h3>
+                        <p>Electronics · Paper II</p>
+                      </button>
+                      <button type="button" class="library-card" data-toast="Opening the Mangsir telecom digest.">
+                        <span class="library-icon"><svg class="icon" aria-hidden="true"><use href="#i-newspaper"></use></svg></span>
+                        <span class="tag tag--neutral">Digest</span>
+                        <h3>Mangsir telecom digest</h3>
+                        <p>24 pages · PDF</p>
+                      </button>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- ================================================== PRACTICE -->
+                <section class="screen" id="screen-practice" data-screen="practice" tabindex="-1" aria-label="Practice">
+                  <div class="screen__scroll">
+                    <div class="page-head">
+                      <p class="eyebrow">Practice</p>
+                      <h1>Practice, deliberately.</h1>
+                      <p>Paper I objective drills and Paper II written answers. Paper II is fully written.</p>
+                    </div>
+
+                    <article class="daily-card">
+                      <div class="daily-top">
+                        <div>
+                          <span class="tag">Paper I · Daily mix · 12 MCQs</span>
+                          <h2>General awareness, sharpened.</h2>
+                          <p>Maths, statistics and contemporary issues — the 50-mark objective section in miniature.</p>
+                        </div>
+                        <span class="daily-badge">12</span>
+                      </div>
+                      <div class="daily-subjects" aria-label="Subjects in this set">
+                        <span><i></i>General awareness</span>
+                        <span><i></i>Maths</span>
+                        <span><i></i>Statistics</span>
+                        <span><i></i>Current affairs</span>
+                      </div>
+                      <div class="daily-foot">
+                        <p>About 18 minutes · 20% negative marking</p>
+                        <button type="button" class="btn btn--primary btn--sm" data-go="quiz" data-start-quiz>Start set</button>
+                      </div>
+                    </article>
+
+                    <div class="section-head">
+                      <h2>Written practice</h2>
+                      <span class="meta">Paper II · 5-mark short</span>
+                    </div>
+                    <article class="card written-card">
+                      <div class="written-card__top">
+                        <span class="tag tag--blue">Paper II · Short answer</span>
+                        <span class="tag tag--neutral">5 marks</span>
+                      </div>
+                      <h3>Analog vs digital communication</h3>
+                      <p>Compare bandwidth and noise immunity, with one example. Suggested 6 minutes.</p>
+                      <div class="written-card__foot">
+                        <span class="meta"><svg class="icon" aria-hidden="true"><use href="#i-pen"></use></svg>AI review + model answer</span>
+                        <button type="button" class="btn btn--outline btn--sm" data-go="written">Open prompt</button>
+                      </div>
+                    </article>
+
+                    <div class="section-head">
+                      <h2>Continue where you left off</h2>
+                      <span class="meta">Yesterday</span>
+                    </div>
+                    <article class="card continue-card">
+                      <span class="continue-icon"><svg class="icon" aria-hidden="true"><use href="#i-network"></use></svg></span>
+                      <span class="continue-body">
+                        <h3>Data interpretation</h3>
+                        <p>8 of 14 concepts · last set 2 of 5</p>
+                        <span class="continue-progress"><span style="width:58%"></span></span>
+                      </span>
+                      <button type="button" class="icon-btn" aria-label="Continue data interpretation practice" data-go="quiz" data-start-quiz>
+                        <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+                      </button>
+                    </article>
+
+                    <div class="section-head">
+                      <h2>Needs another pass</h2>
+                      <span class="meta">Based on 30 days</span>
+                    </div>
+                    <div class="card" style="padding:0 13px">
+                      <div class="weak-list">
+                        <div class="weak-row">
+                          <div class="weak-body">
+                            <h3>Paper I · Data interpretation</h3>
+                            <p>9 attempted · 3 days ago</p>
+                            <div class="weak-bar"><span style="width:54%"></span></div>
+                          </div>
+                          <span class="weak-score">54%</span>
+                          <button type="button" class="icon-btn" aria-label="Practice data interpretation" data-go="quiz" data-start-quiz>
+                            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+                          </button>
+                        </div>
+                        <div class="weak-row">
+                          <div class="weak-body">
+                            <h3>Paper II · Control systems</h3>
+                            <p>14 attempted · last week</p>
+                            <div class="weak-bar"><span style="width:61%"></span></div>
+                          </div>
+                          <span class="weak-score">61%</span>
+                          <button type="button" class="icon-btn" aria-label="Practice control systems" data-go="quiz" data-start-quiz>
+                            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+                          </button>
+                        </div>
+                        <div class="weak-row">
+                          <div class="weak-body">
+                            <h3>Paper II · Optical communication</h3>
+                            <p>22 attempted · yesterday</p>
+                            <div class="weak-bar"><span style="width:66%"></span></div>
+                          </div>
+                          <span class="weak-score">66%</span>
+                          <button type="button" class="icon-btn" aria-label="Practice optical communication" data-go="quiz" data-start-quiz>
+                            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="practice-note">
+                      <svg class="icon" aria-hidden="true"><use href="#i-sparkle"></use></svg>
+                      <p><strong>Paper II has no MCQs.</strong> Its 100 marks are written. The AI review checks your structure against the NTC rubric, and the model answer stays open.</p>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- ================================================== QUIZ -->
+                <section class="screen screen--quiz" id="screen-quiz" data-screen="quiz" tabindex="-1" aria-label="Question player">
+                  <div class="quiz-sticky">
+                      <div class="quiz-head">
+                        <button type="button" class="icon-btn" aria-label="Close practice set" data-go="practice">
+                          <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+                        </button>
+                        <div class="quiz-head__center">
+                          <h1>Objective drill</h1>
+                          <p>NTC Level 7 · Paper I · 3 questions</p>
+                        </div>
+                        <button type="button" class="icon-btn" aria-label="Save this question" data-bookmark aria-pressed="false">
+                          <svg class="icon" aria-hidden="true"><use href="#i-bookmark"></use></svg>
+                        </button>
+                      </div>
+
+                      <div class="quiz-progress">
+                        <div class="quiz-progress__bar" role="progressbar" aria-label="Question progress" aria-valuemin="0" aria-valuemax="3" aria-valuenow="1" id="quizProgress">
+                          <span id="quizProgressFill" style="width:33.333%"></span>
+                        </div>
+                        <small id="quizProgressText">1 of 3</small>
+                      </div>
+
+                      <div class="quiz-tag">
+                        <span class="tag tag--neutral" id="quizTag">Paper I · General Awareness</span>
+                        <span class="timer-chip"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg><span id="quizTimer">08:42</span></span>
+                      </div>
+                  </div>
+
+                  <div class="screen__scroll">
+                    <h2 class="quiz-question" id="quizQuestion">Which body regulates telecom services in Nepal?</h2>
+
+                    <div class="option-list" id="optionList" role="radiogroup" aria-labelledby="quizQuestion"></div>
+
+                    <div class="quiz-aid">
+                      <div class="quiz-aid__top">
+                        <span class="eyebrow">Question map</span>
+                        <span class="meta"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>NTC pattern</span>
+                      </div>
+                      <div class="quiz-dots" aria-label="Question 1 of 3">
+                        <span class="is-current">1</span><span>2</span><span>3</span>
+                      </div>
+                      <p><strong>Negative marking is on.</strong> 20% of the question mark is deducted for a wrong MCQ; an unanswered question is not penalised.</p>
+                    </div>
+
+                    <div class="explanation" id="explanation" hidden aria-live="polite">
+                      <div class="explanation__head">
+                        <svg class="icon" aria-hidden="true"><use href="#i-check-circle" id="explanationIcon"></use></svg>
+                        <strong id="explanationTitle">Correct</strong>
+                      </div>
+                      <p id="explanationText"></p>
+                      <p class="source" id="explanationSource"></p>
+                    </div>
+                  </div>
+
+                  <div class="quiz-foot">
+                    <p class="quiz-foot__hint" id="quizHint">Choose one answer, then check it.</p>
+                    <button type="button" class="btn btn--primary btn--full" id="quizAction" disabled>Check answer</button>
+                  </div>
+                </section>
+
+                <!-- ================================================== WRITTEN -->
+                <section class="screen screen--written" id="screen-written" data-screen="written" tabindex="-1" aria-label="Written practice">
+                  <div class="screen__scroll">
+                    <div class="appbar">
+                      <button type="button" class="icon-btn" aria-label="Back to practice" data-go="practice">
+                        <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+                      </button>
+                      <div class="appbar__title"><h1>Written practice</h1><p>NTC Level 7 · Paper II</p></div>
+                      <span class="timer-chip"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>06:00</span>
+                    </div>
+
+                    <div class="written-meta">
+                      <span class="tag tag--blue">Short answer</span>
+                      <span class="tag tag--neutral">5 marks</span>
+                      <span class="meta"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>6 min</span>
+                    </div>
+
+                    <h2 class="written-prompt">Compare analog and digital communication systems on bandwidth and noise immunity. Give one example of each.</h2>
+                    <p class="written-source">Communication Systems · Unit 1 · NTC Level 7</p>
+
+                    <div class="written-coach">
+                      <svg class="icon" aria-hidden="true"><use href="#i-lightbulb"></use></svg>
+                      <p><strong>Write first. The AI evaluator marks five things:</strong> bandwidth, noise, trade-off, example and clarity. A clear comparison earns marks faster than prose.</p>
+                    </div>
+
+                    <label class="answer-label" for="writtenAnswer">Your answer</label>
+                    <textarea id="writtenAnswer" class="written-textarea" rows="7" placeholder="Write 4–6 short sentences or a four-row comparison…"></textarea>
+                    <div class="written-count"><span id="writtenWords">0 words</span><span>Suggested 6 min</span></div>
+
+                    <div class="ai-loading" id="aiLoading" hidden aria-live="polite">
+                      <span class="ai-loading__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                      <p>Reading your answer against the rubric…</p>
+                    </div>
+
+                    <div class="ai-result" id="aiResult" hidden aria-live="polite">
+                      <div class="ai-result__top">
+                        <span class="tag tag--gold"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"></use></svg>AI review · beta</span>
+                        <div class="ai-score"><b id="aiScore">4</b><span id="aiMax">/5</span></div>
+                      </div>
+                      <p class="ai-verdict" id="aiVerdict">Strong comparison. One rubric point is thin.</p>
+                      <div class="rubric" id="aiRubric"></div>
+                      <div class="ai-notes">
+                        <div class="ai-note">
+                          <span>What worked</span>
+                          <p id="aiWorked"></p>
+                        </div>
+                        <div class="ai-note ai-note--warn">
+                          <span>What to sharpen</span>
+                          <p id="aiSharpen"></p>
+                        </div>
+                      </div>
+                      <p class="ai-disclaimer"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>AI feedback is a study aid, not an official NTC score.</p>
+                      <button type="button" class="btn btn--outline btn--full" id="compareModel">Compare with model answer</button>
+                    </div>
+
+                    <div class="model-answer" id="modelAnswer" hidden aria-live="polite">
+                      <div class="model-answer__head">
+                        <span class="tag tag--green">Model answer</span>
+                        <span class="meta">5 marks</span>
+                      </div>
+                      <ol>
+                        <li><strong>Bandwidth.</strong> An analog system needs a continuous channel and usually less bandwidth per voice channel; a digital system can compress, but high-quality digital links need more bandwidth.</li>
+                        <li><strong>Noise immunity.</strong> Analog signals degrade continuously with noise and are harder to regenerate; digital pulses can be regenerated, so digital communication is more robust over long distances.</li>
+                        <li><strong>Hardware and flexibility.</strong> Analog is simpler and cheaper for short links; digital needs ADC/DAC and processing, but supports encryption, error correction and integration with data networks.</li>
+                        <li><strong>Examples.</strong> Analog radio/telephone is analog; optical-fibre links, VoIP and mobile data are digital.</li>
+                      </ol>
+                      <div class="marking-notes">
+                        <strong>Marking notes</strong>
+                        <p>2 marks for the comparison · 1 for noise · 1 for a valid example · 1 for clear structure. Five distinct points earn full marks.</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="written-foot">
+                    <p class="quiz-foot__hint" id="writtenHint">Write at least 8 words to unlock AI evaluation.</p>
+                    <button type="button" class="btn btn--primary btn--full" id="writtenAction" disabled>Evaluate with AI</button>
+                  </div>
+                </section>
+
+                <!-- ================================================== TESTS -->
+                <section class="screen" id="screen-tests" data-screen="tests" tabindex="-1" aria-label="Mock tests">
+                  <div class="screen__scroll">
+                    <div class="page-head">
+                      <p class="eyebrow">Mock tests</p>
+                      <h1>Mocks that feel like the room.</h1>
+                      <p>PSC-written. Paper I: 50 MCQ + 6 short + 2 long. Paper II: 4 short + 8 long. Pass 40.</p>
+                    </div>
+
+                    <div class="segmented" role="tablist" aria-label="NTC paper">
+                      <button type="button" class="is-active" role="tab" aria-selected="true" aria-controls="paperTwoTests" id="paperTwoTab" data-test-tab="paper-two">Paper II · Technical</button>
+                      <button type="button" role="tab" aria-selected="false" aria-controls="paperOneTests" id="paperOneTab" data-test-tab="paper-one">Paper I · General</button>
+                    </div>
+
+                    <div class="test-section" id="paperTwoTests" role="tabpanel" aria-labelledby="paperTwoTab">
+                      <article class="test-feature">
+                        <div class="test-feature__top">
+                          <div>
+                            <span class="tag">Full paper · Mock 04</span>
+                            <h2>Technical paper, 100 marks.</h2>
+                          </div>
+                          <span class="test-feature__num">04</span>
+                        </div>
+                        <div class="test-meta">
+                          <span><svg class="icon" aria-hidden="true"><use href="#i-pen"></use></svg>4 short</span>
+                          <span><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>8 long</span>
+                          <span><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>3 hours</span>
+                          <span><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg>Pass 40</span>
+                        </div>
+                        <div class="test-feature__foot">
+                          <p>Fully written · <b>Opens today, 7:00 PM</b></p>
+                          <button type="button" class="btn btn--primary btn--sm" data-toast="Reminder set for 6:45 PM.">Set reminder</button>
+                        </div>
+                      </article>
+
+                      <div class="section-head">
+                        <h2>Completed</h2>
+                        <span class="meta">Last 30 days</span>
+                      </div>
+                      <div class="mock-list">
+                        <button type="button" class="mock-row" data-go="result">
+                          <span class="mock-icon"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"></use></svg></span>
+                          <span class="mock-body">
+                            <h3>Paper II · Mock 03</h3>
+                            <p>Yesterday · 2h 52m · 12 written questions</p>
+                          </span>
+                          <span class="mock-score">68/100</span>
+                          <span class="mock-arrow"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></span>
+                        </button>
+                        <button type="button" class="mock-row" data-toast="Paper II mock 02 analysis is in the archive.">
+                          <span class="mock-icon"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"></use></svg></span>
+                          <span class="mock-body">
+                            <h3>Paper II · Mock 02</h3>
+                            <p>9 days ago · 2h 58m · 12 written questions</p>
+                          </span>
+                          <span class="mock-score mock-score--muted">61/100</span>
+                          <span class="mock-arrow"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></span>
+                        </button>
+                      </div>
+
+                      <div class="section-head">
+                        <h2>Trend</h2>
+                        <span class="meta">Last 5 papers</span>
+                      </div>
+                      <article class="card performance-card">
+                        <div class="performance-top">
+                          <div>
+                            <h3>You are trending up.</h3>
+                            <p>Average score improved 8 marks since Mangsir 1.</p>
+                          </div>
+                          <div class="performance-score">+8<small>since Mangsir 1</small></div>
+                        </div>
+                        <svg class="chart" viewBox="0 0 318 82" role="img" aria-label="Paper II mock scores: 52, 58, 61, 65, 68 out of 100. Trend is upward.">
+                          <defs>
+                            <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="0%" stop-color="#ae2337" stop-opacity="0.2"/>
+                              <stop offset="100%" stop-color="#ae2337" stop-opacity="0"/>
+                            </linearGradient>
+                          </defs>
+                          <line class="grid-line" x1="0" y1="18" x2="318" y2="18"/>
+                          <line class="grid-line" x1="0" y1="43" x2="318" y2="43"/>
+                          <line class="grid-line" x1="0" y1="68" x2="318" y2="68"/>
+                          <path class="trend-fill" d="M8 60 L71 52 L134 49 L197 44 L260 40 L260 74 L8 74 Z" opacity="0.9"/>
+                          <path class="trend" d="M8 60 L71 52 L134 49 L197 44 L260 40"/>
+                          <circle class="point" cx="8" cy="60" r="3"/>
+                          <circle class="point" cx="71" cy="52" r="3"/>
+                          <circle class="point" cx="134" cy="49" r="3"/>
+                          <circle class="point" cx="197" cy="44" r="3"/>
+                          <circle class="point" cx="260" cy="40" r="3"/>
+                          <text x="8" y="80">52</text>
+                          <text x="71" y="80">58</text>
+                          <text x="134" y="80">61</text>
+                          <text x="197" y="80">65</text>
+                          <text x="260" y="80">68</text>
+                          <text x="278" y="40" class="latest">latest</text>
+                        </svg>
+                      </article>
+
+                      <div class="section-head">
+                        <h2>Paper II blueprint</h2>
+                        <span class="meta">Written only</span>
+                      </div>
+                      <article class="card blueprint">
+                        <div class="blueprint-row"><span>Section A · Units 1–5</span><b>2 short + 4 long</b></div>
+                        <div class="blueprint-row"><span>Section B · Units 6–9</span><b>2 short + 4 long</b></div>
+                        <p class="blueprint-note">50 marks per section. Short questions are 5 marks; long questions are 10. Pass mark 40.</p>
+                      </article>
+
+                      <div class="section-head">
+                        <h2>Written drills</h2>
+                        <span class="meta">AI review</span>
+                      </div>
+                      <div class="mock-list">
+                        <button type="button" class="mock-row" data-go="written">
+                          <span class="mock-icon"><svg class="icon" aria-hidden="true"><use href="#i-pen"></use></svg></span>
+                          <span class="mock-body">
+                            <h3>5-mark short answer</h3>
+                            <p>Analog vs digital communication · AI rubric</p>
+                          </span>
+                          <span class="mock-score mock-score--muted">5 marks</span>
+                          <span class="mock-arrow"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></span>
+                        </button>
+                        <button type="button" class="mock-row" data-toast="The model-answer library is open from Explore.">
+                          <span class="mock-icon"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span>
+                          <span class="mock-body">
+                            <h3>Model-answer library</h3>
+                            <p>Short and long answers by unit</p>
+                          </span>
+                          <span class="mock-score mock-score--muted">Free</span>
+                          <span class="mock-arrow"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></span>
+                        </button>
+                      </div>
+
+                      <div class="practice-note">
+                        <svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>
+                        <p><strong>Paper II has no MCQs.</strong> All 100 marks are written: 4 short answers and 8 long answers in 3 hours.</p>
+                      </div>
+                    </div>
+
+                    <div class="test-section" id="paperOneTests" role="tabpanel" aria-labelledby="paperOneTab" hidden>
+                      <article class="test-feature">
+                        <div class="test-feature__top">
+                          <div>
+                            <span class="tag">Full paper · Mock 05</span>
+                            <h2>General paper, 100 marks.</h2>
+                          </div>
+                          <span class="test-feature__num">05</span>
+                        </div>
+                        <div class="test-meta">
+                          <span><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg>50 MCQ</span>
+                          <span><svg class="icon" aria-hidden="true"><use href="#i-pen"></use></svg>6 short</span>
+                          <span><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>2 long</span>
+                          <span><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>2h 15m</span>
+                        </div>
+                        <div class="test-feature__foot">
+                          <p>Pass 40 · <b>Opens tomorrow, 7:00 PM</b></p>
+                          <button type="button" class="btn btn--primary btn--sm" data-toast="Reminder set for tomorrow, 6:45 PM.">Set reminder</button>
+                        </div>
+                      </article>
+
+                      <div class="section-head">
+                        <h2>Paper I blueprint</h2>
+                        <span class="meta">5 units · 100 marks</span>
+                      </div>
+                      <article class="card blueprint">
+                        <div class="blueprint-row"><span>General Awareness · 30 MCQ</span><b>52%</b></div>
+                        <div class="blueprint-row"><span>Mathematics &amp; Statistics · 20 MCQ</span><b>44%</b></div>
+                        <div class="blueprint-row"><span>Management &amp; Marketing · written</span><b>38%</b></div>
+                        <div class="blueprint-row"><span>Project &amp; Financial · written</span><b>31%</b></div>
+                        <div class="blueprint-row"><span>Institutional &amp; Laws · written</span><b>22%</b></div>
+                        <p class="blueprint-note">45 min for 50 MCQs, then 1h 30m for 6 short and 2 long answers. 20% negative marking per wrong MCQ.</p>
+                      </article>
+
+                      <div class="section-head">
+                        <h2>Paper I drills</h2>
+                        <span class="meta">Objective + written</span>
+                      </div>
+                      <div class="mock-list">
+                        <button type="button" class="mock-row" data-go="quiz" data-start-quiz>
+                          <span class="mock-icon"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg></span>
+                          <span class="mock-body">
+                            <h3>50 MCQ drill</h3>
+                            <p>General awareness, maths and statistics</p>
+                          </span>
+                          <span class="mock-score mock-score--muted">Start</span>
+                          <span class="mock-arrow"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></span>
+                        </button>
+                        <button type="button" class="mock-row" data-go="written">
+                          <span class="mock-icon"><svg class="icon" aria-hidden="true"><use href="#i-pen"></use></svg></span>
+                          <span class="mock-body">
+                            <h3>Written practice</h3>
+                            <p>Start with a 5-mark short answer · AI review</p>
+                          </span>
+                          <span class="mock-score mock-score--muted">5 marks</span>
+                          <span class="mock-arrow"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></span>
+                        </button>
+                      </div>
+
+                      <div class="practice-note">
+                        <svg class="icon" aria-hidden="true"><use href="#i-signal"></use></svg>
+                        <p><strong>Two different tests.</strong> Paper I is 50 MCQs plus written management/institutional answers; Paper II is fully technical and written.</p>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- ================================================== AFFAIRS -->
+                <section class="screen" id="screen-affairs" data-screen="affairs" tabindex="-1" aria-label="Current affairs">
+                  <div class="screen__scroll">
+                    <div class="appbar">
+                      <button type="button" class="icon-btn" aria-label="Back to home" data-go="home">
+                        <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+                      </button>
+                      <div class="appbar__title"><h1>Telecom &amp; tech</h1><p>Mangsir 23, 2083 · Wednesday</p></div>
+                      <button type="button" class="icon-btn" aria-label="Search telecom affairs" data-toast="Digest search is planned for the Android build.">
+                        <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+                      </button>
+                    </div>
+
+                    <div class="page-head">
+                      <p class="eyebrow">Today's briefing</p>
+                      <h2 class="page-title">The day, filtered.</h2>
+                      <p>Telecom, policy and security — six minutes, mapped to the NTC syllabus.</p>
+                    </div>
+
+                    <div class="chip-row" role="group" aria-label="Filter current affairs">
+                      <button type="button" class="chip is-active" data-filter-affairs="all">All</button>
+                      <button type="button" class="chip" data-filter-affairs="ntc">NTC</button>
+                      <button type="button" class="chip" data-filter-affairs="telecom">Telecom</button>
+                      <button type="button" class="chip" data-filter-affairs="policy">Policy</button>
+                      <button type="button" class="chip" data-filter-affairs="security">Security</button>
+                      <button type="button" class="chip" data-filter-affairs="world">World</button>
+                    </div>
+
+                    <article class="story-card" data-affair="telecom">
+                      <div class="story-cover">
+                        <div class="story-cover__top">
+                          <span class="tag">Telecom · Explainer</span>
+                          <span class="story-cover__edition">NTC desk</span>
+                        </div>
+                        <div class="story-cover__lines" aria-hidden="true"><i></i><i></i><i></i></div>
+                      </div>
+                      <div class="story-body">
+                        <h2>Spectrum, licensing and 5G: the terms every NTC aspirant should know</h2>
+                        <div class="story-meta">
+                          <span class="meta"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>5 min read<span class="dot-sep"></span>Updated 2h ago</span>
+                          <button type="button" class="save-btn" aria-label="Save article" aria-pressed="false" data-bookmark>
+                            <svg class="icon" aria-hidden="true"><use href="#i-bookmark"></use></svg>
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+
+                    <div class="affair-list">
+                      <article class="affair-item" data-affair="ntc">
+                        <div class="affair-time"><b>2h ago</b><span>NTC</span></div>
+                        <div class="affair-body">
+                          <span class="affair-cat">NTC</span>
+                          <h3>Quality-of-service rules, in plain language</h3>
+                          <p>NTC network · 3 min read</p>
+                        </div>
+                        <button type="button" class="save-btn" aria-label="Save article" aria-pressed="false" data-bookmark>
+                          <svg class="icon" aria-hidden="true"><use href="#i-bookmark"></use></svg>
+                        </button>
+                      </article>
+                      <article class="affair-item" data-affair="policy">
+                        <div class="affair-time"><b>4h ago</b><span>Policy</span></div>
+                        <div class="affair-body">
+                          <span class="affair-cat">Policy</span>
+                          <h3>The telecom bill's five moving parts</h3>
+                          <p>Regulation · 5 min read</p>
+                        </div>
+                        <button type="button" class="save-btn" aria-label="Save article" aria-pressed="false" data-bookmark>
+                          <svg class="icon" aria-hidden="true"><use href="#i-bookmark"></use></svg>
+                        </button>
+                      </article>
+                      <article class="affair-item" data-affair="security">
+                        <div class="affair-time"><b>Yesterday</b><span>Security</span></div>
+                        <div class="affair-body">
+                          <span class="affair-cat">Security</span>
+                          <h3>Cyber-security Bill: what operators must track</h3>
+                          <p>Security · 4 min read</p>
+                        </div>
+                        <button type="button" class="save-btn" aria-label="Save article" aria-pressed="false" data-bookmark>
+                          <svg class="icon" aria-hidden="true"><use href="#i-bookmark"></use></svg>
+                        </button>
+                      </article>
+                      <article class="affair-item" data-affair="world">
+                        <div class="affair-time"><b>Yesterday</b><span>World</span></div>
+                        <div class="affair-body">
+                          <span class="affair-cat">World</span>
+                          <h3>Undersea cable disruptions and Nepal's redundancy</h3>
+                          <p>Global networks · 4 min read</p>
+                        </div>
+                        <button type="button" class="save-btn" aria-label="Save article" aria-pressed="false" data-bookmark>
+                          <svg class="icon" aria-hidden="true"><use href="#i-bookmark"></use></svg>
+                        </button>
+                      </article>
+                      <article class="affair-item" data-affair="ntc">
+                        <div class="affair-time"><b>2 days</b><span>NTC</span></div>
+                        <div class="affair-body">
+                          <span class="affair-cat">NTC</span>
+                          <h3>Telecom revenue and the national exchequer</h3>
+                          <p>Economy · 3 min read</p>
+                        </div>
+                        <button type="button" class="save-btn" aria-label="Save article" aria-pressed="false" data-bookmark>
+                          <svg class="icon" aria-hidden="true"><use href="#i-bookmark"></use></svg>
+                        </button>
+                      </article>
+                    </div>
+                    <p class="empty-paths" id="affairsEmpty" hidden>No stories in this filter today.</p>
+
+                    <div class="digest-card">
+                      <span class="digest-icon"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span>
+                      <div class="digest-body">
+                        <h3>Mangsir telecom digest</h3>
+                        <p>24 pages · PDF · 2.4 MB</p>
+                      </div>
+                      <button type="button" class="icon-btn" aria-label="Download Mangsir telecom digest" data-toast="Download started — demo only.">
+                        <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+                      </button>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- ================================================== PROFILE -->
+                <section class="screen" id="screen-profile" data-screen="profile" tabindex="-1" aria-label="Profile">
+                  <div class="screen__scroll">
+                    <div class="page-head" style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+                      <div>
+                        <p class="eyebrow">Your desk</p>
+                        <h1>Progress, not pressure.</h1>
+                        <p>Eighteen days in. Both papers, one steady rhythm.</p>
+                      </div>
+                      <button type="button" class="icon-btn" aria-label="Settings" data-toast="Settings are planned with the Android build." style="margin-top:2px">
+                        <svg class="icon" aria-hidden="true"><use href="#i-settings"></use></svg>
+                      </button>
+                    </div>
+
+                    <div class="identity">
+                      <div class="avatar">S<span class="avatar__badge"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></div>
+                      <div class="identity-body">
+                        <h2>Sanjeev</h2>
+                        <p>NTC Level 7 aspirant · Electronics</p>
+                        <span class="tag tag--green">Preparing since 2083</span>
+                      </div>
+                    </div>
+
+                    <div class="stat-grid">
+                      <div class="stat">
+                        <div class="stat__value">18<small>days</small></div>
+                        <div class="stat__label"><svg class="icon" aria-hidden="true"><use href="#i-flame"></use></svg>Current streak <span class="up">+4</span></div>
+                      </div>
+                      <div class="stat">
+                        <div class="stat__value">1,248</div>
+                        <div class="stat__label"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg>Questions answered</div>
+                      </div>
+                      <div class="stat">
+                        <div class="stat__value">76<small>%</small></div>
+                        <div class="stat__label"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg>Accuracy <span class="up">+3%</span></div>
+                      </div>
+                      <div class="stat">
+                        <div class="stat__value">6<small>mocks</small></div>
+                        <div class="stat__label"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"></use></svg>Completed</div>
+                      </div>
+                    </div>
+
+                    <article class="card paper-progress">
+                      <div class="paper-progress__head">
+                        <h3>Paper progress</h3>
+                        <span class="meta">Target 2084</span>
+                      </div>
+                      <div class="paper-progress__row">
+                        <div class="paper-progress__label"><span>Paper I · General</span><b>58%</b></div>
+                        <div class="paper-progress__bar"><i style="width:58%"></i></div>
+                      </div>
+                      <div class="paper-progress__row">
+                        <div class="paper-progress__label"><span>Paper II · Electronics</span><b>41%</b></div>
+                        <div class="paper-progress__bar"><i style="width:41%"></i></div>
+                      </div>
+                    </article>
+
+                    <article class="card streak-card">
+                      <div class="streak-top">
+                        <h3><svg class="icon" aria-hidden="true"><use href="#i-flame"></use></svg>This week's rhythm</h3>
+                        <span>Best: 24 days</span>
+                      </div>
+                      <div class="week" aria-label="Study streak this week: Monday and Tuesday complete, Wednesday today, Thursday to Sunday upcoming">
+                        <div class="day is-done"><span>Mon</span><i></i></div>
+                        <div class="day is-done"><span>Tue</span><i></i></div>
+                        <div class="day is-today"><span>Wed</span><i></i></div>
+                        <div class="day"><span>Thu</span><i></i></div>
+                        <div class="day"><span>Fri</span><i></i></div>
+                        <div class="day"><span>Sat</span><i></i></div>
+                        <div class="day"><span>Sun</span><i></i></div>
+                      </div>
+                    </article>
+
+                    <article class="free-card">
+                      <div class="free-card__top">
+                        <span class="eyebrow">Free access</span>
+                        <span class="free-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></span>
+                      </div>
+                      <h3>Everything is open.</h3>
+                      <p>Syllabus, old questions, model answers and telecom digests. No membership. No paywall.</p>
+                      <button type="button" class="btn btn--cream btn--sm" data-go="explore">Open library <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+                    </article>
+
+                    <div class="menu-list">
+                      <button type="button" class="menu-row" data-toast="Saved questions open in the Android build.">
+                        <span class="menu-icon"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"></use></svg></span>
+                        <span>Saved questions</span>
+                        <small>24</small>
+                        <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+                      </button>
+                      <button type="button" class="menu-row" data-toast="Your downloads are in the Android build.">
+                        <span class="menu-icon"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg></span>
+                        <span>Downloads</span>
+                        <small>3</small>
+                        <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+                      </button>
+                      <button type="button" class="menu-row" data-toast="Nepali interface is planned for v1.1.">
+                        <span class="menu-icon"><svg class="icon" aria-hidden="true"><use href="#i-language"></use></svg></span>
+                        <span>Language</span>
+                        <small>English · नेपाली</small>
+                        <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+                      </button>
+                      <div class="menu-row">
+                        <span class="menu-icon"><svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg></span>
+                        <span>Study reminders</span>
+                        <button type="button" class="switch" role="switch" aria-checked="true" aria-label="Study reminders"><i></i></button>
+                      </div>
+                      <button type="button" class="menu-row" data-toast="Help centre is planned for the Android build.">
+                        <span class="menu-icon"><svg class="icon" aria-hidden="true"><use href="#i-help"></use></svg></span>
+                        <span>Help &amp; support</span>
+                        <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+                      </button>
+                      <button type="button" class="menu-row" data-toast="LokSewa Path · NTC Level 7 v0.3 · design prototype.">
+                        <span class="menu-icon"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg></span>
+                        <span>About</span>
+                        <small>v0.3</small>
+                        <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+                      </button>
+                    </div>
+                    <p class="profile-version">NTC Level 7 · Electronics · 2084</p>
+                  </div>
+                </section>
+
+                <!-- ================================================== RESULT -->
+                <section class="screen" id="screen-result" data-screen="result" tabindex="-1" aria-label="Paper II test result">
+                  <div class="screen__scroll">
+                    <div class="appbar">
+                      <button type="button" class="icon-btn" aria-label="Back to mock tests" data-go="tests">
+                        <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+                      </button>
+                      <div class="appbar__title"><h1>Paper II analysis</h1><p>NTC Level 7 · Electronics</p></div>
+                      <button type="button" class="icon-btn" aria-label="Share result" data-toast="Result link copied — demo only.">
+                        <svg class="icon" aria-hidden="true"><use href="#i-share"></use></svg>
+                      </button>
+                    </div>
+
+                    <div class="result-hero">
+                      <div class="score-ring" aria-label="Score 68 out of 100">
+                        <svg viewBox="0 0 148 148" aria-hidden="true">
+                          <circle cx="74" cy="74" r="63" fill="none" stroke="var(--paper-2)" stroke-width="7"/>
+                          <circle cx="74" cy="74" r="63" fill="none" stroke="var(--brand)" stroke-width="7" stroke-linecap="round" stroke-dasharray="395.84" stroke-dashoffset="126.67"/>
+                        </svg>
+                        <div class="score-ring__center"><b>68</b><small>out of 100</small></div>
+                      </div>
+                      <h1>A solid base. Not a finish line.</h1>
+                      <p>You are above 81% of 1,204 aspirants in this paper.</p>
+                      <span class="tag tag--green">81st percentile</span>
+                    </div>
+
+                    <div class="result-stats">
+                      <div class="result-stat result-stat--green"><b>16<small>/20</small></b><span>Short answers</span></div>
+                      <div class="result-stat"><b>52<small>/80</small></b><span>Long answers</span></div>
+                      <div class="result-stat result-stat--muted"><b>12<small>/12</small></b><span>Questions</span></div>
+                    </div>
+                    <p class="meta" style="justify-content:center;margin-top:7px;font-size:8px">Written paper · no negative marking · pass mark 40 · <span style="color:var(--green);font-weight:800">passed</span></p>
+
+                    <article class="card breakdown">
+                      <h3>Where the marks went</h3>
+                      <div class="subject-bars">
+                        <div class="subject-bar">
+                          <div class="subject-bar__top"><span>Electronic Devices</span><b>82%</b></div>
+                          <div class="subject-bar__track"><i style="width:82%"></i></div>
+                        </div>
+                        <div class="subject-bar">
+                          <div class="subject-bar__top"><span>EM Fields &amp; Waves</span><b>68%</b></div>
+                          <div class="subject-bar__track"><i style="width:68%"></i></div>
+                        </div>
+                        <div class="subject-bar">
+                          <div class="subject-bar__top"><span>Control &amp; Signals</span><b>74%</b></div>
+                          <div class="subject-bar__track"><i style="width:74%"></i></div>
+                        </div>
+                        <div class="subject-bar">
+                          <div class="subject-bar__top"><span>Communications</span><b>61%</b></div>
+                          <div class="subject-bar__track"><i style="width:61%"></i></div>
+                        </div>
+                        <div class="subject-bar">
+                          <div class="subject-bar__top"><span>Telecom &amp; Optical</span><b>79%</b></div>
+                          <div class="subject-bar__track"><i style="width:79%"></i></div>
+                        </div>
+                      </div>
+                    </article>
+
+                    <div class="card time-card">
+                      <span class="time-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></span>
+                      <span class="time-body"><h3>Time management</h3><p>12 written answers · 9 flagged for review</p></span>
+                      <b>2h 52m</b>
+                    </div>
+
+                    <div class="review-card">
+                      <button type="button" class="review-toggle" id="reviewToggle" aria-expanded="false" aria-controls="answerReview">
+                        <svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg>
+                        <span>Review written answers</span>
+                        <small>AI-scored practice</small>
+                        <svg class="icon chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                      </button>
+                      <div class="review-panel" id="answerReview" hidden>
+                        <div class="review-q">
+                          <div class="review-q__head"><h4>Analog vs digital communication</h4><span class="review-mark">4/5</span></div>
+                          <p>AI note: strong noise and example. Add a direct bandwidth comparison.</p>
+                        </div>
+                        <div class="review-q">
+                          <div class="review-q__head"><h4>Nyquist theorem and aliasing</h4><span class="review-mark review-mark--good">5/5</span></div>
+                          <p>AI note: clear definition, sampling rate and one correct example.</p>
+                        </div>
+                        <div class="review-q">
+                          <div class="review-q__head"><h4>4G LTE architecture</h4><span class="review-mark">7/10</span></div>
+                          <p>AI note: good E-UTRAN coverage; strengthen the EPC interfaces and mobility anchors.</p>
+                        </div>
+                        <p class="ai-disclaimer"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>AI scores are practice feedback, not official NTC marks.</p>
+                      </div>
+                    </div>
+
+                    <div class="result-actions">
+                      <button type="button" class="btn btn--primary btn--full" data-go="tests">Back to mock tests</button>
+                      <button type="button" class="btn btn--outline btn--full" data-toast="PDF report is planned for the Android build.">Download report</button>
+                    </div>
+                  </div>
+                </section>
+              </main>
+
+              <nav class="tabbar" aria-label="Primary navigation">
+                <button type="button" class="tab is-active" data-go="home" aria-current="page">
+                  <svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg><span>Home</span>
+                </button>
+                <button type="button" class="tab" data-go="explore">
+                  <svg class="icon" aria-hidden="true"><use href="#i-compass"></use></svg><span>Explore</span>
+                </button>
+                <button type="button" class="tab" data-go="practice">
+                  <svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg><span>Practice</span>
+                </button>
+                <button type="button" class="tab" data-go="tests">
+                  <svg class="icon" aria-hidden="true"><use href="#i-clipboard"></use></svg><span>Mocks</span>
+                </button>
+                <button type="button" class="tab" data-go="profile">
+                  <svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg><span>Profile</span>
+                </button>
+              </nav>
+
+              <div class="gesture" aria-hidden="true"></div>
+
+              <div class="toast" id="toast" role="status" aria-live="polite">
+                <svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>
+                <span id="toastText"></span>
+              </div>
+            </div>
+          </div>
+          <span class="device__btn device__btn--power" aria-hidden="true"></span>
+          <span class="device__btn device__btn--vol-up" aria-hidden="true"></span>
+          <span class="device__btn device__btn--vol-down" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <footer class="stage__foot">
+        <span>NTC Level 7 · Electronics · 2 papers</span>
+        <span>The study desk, not the arcade.</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

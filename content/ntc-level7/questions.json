@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "syllabusVersion": "2081-10-21",
+  "items": [
+    {
+      "id": "p2-u5-analog-digital-01",
+      "type": "written_short",
+      "marks": 5,
+      "paperId": "paper-2",
+      "unitIds": ["paper-2:5"],
+      "prompt": "Compare analog and digital communication systems on bandwidth and noise immunity. Give one example of each.",
+      "points": [
+        {
+          "heading": "Bandwidth",
+          "text": "An analog system needs a continuous channel and usually less bandwidth per voice channel; a digital system can compress, but high-quality digital links need more bandwidth."
+        },
+        {
+          "heading": "Noise immunity",
+          "text": "Analog signals degrade continuously with noise and are harder to regenerate; digital pulses can be regenerated, so digital communication is more robust over long distances."
+        },
+        {
+          "heading": "Hardware and flexibility",
+          "text": "Analog is simpler and cheaper for short links; digital needs ADC/DAC and processing, but supports encryption, error correction and integration with data networks."
+        },
+        {
+          "heading": "Examples",
+          "text": "Analog radio and analog telephone are analog systems; optical-fibre links, VoIP and mobile data are digital."
+        }
+      ],
+      "rubric": [
+        { "label": "Bandwidth comparison", "max": 1 },
+        { "label": "Noise immunity", "max": 1 },
+        { "label": "Implementation trade-off", "max": 1 },
+        { "label": "Valid example", "max": 1 },
+        { "label": "Clear comparison structure", "max": 1 }
+      ],
+      "markingNotes": "Five rubric points: bandwidth, noise, trade-off, example and clarity/structure. A direct comparison earns marks faster than prose.",
+      "source": "NTC Level 7 · Paper II · Unit 5",
+      "reviewStatus": "Prototype sample · subject-matter review pending",
+      "legacy": false
+    }
+  ]
+}

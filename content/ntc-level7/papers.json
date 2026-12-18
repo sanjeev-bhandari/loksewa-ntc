@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "ntc-l7-2066-electronics-paper-2",
+      "title": "NTC Level 7 — 2066 Electronics & Communication",
+      "yearBs": "2066",
+      "paper": "Paper II — Electronics & Communication",
+      "legacy": true,
+      "patternVersion": "pre-2081",
+      "status": "ready-for-transcription",
+      "durationMinutes": 120,
+      "totalMarks": 100,
+      "source": "NTC 2066/2068 old question scan — third-party archive",
+      "sourceUrl": "https://drive.google.com/file/d/1eFyrwIWBrtuODPO_9eSGFbSt0FYMTprR/view?usp=sharing",
+      "notes": "Old pattern: 30 MCQs + 10 short answers + 3 long answers. Current Paper II is fully written. Use this for subject practice only, not current-pattern mocks.",
+      "sections": [
+        {
+          "id": "A",
+          "title": "Objective",
+          "type": "objective",
+          "questionCount": 30,
+          "marksEach": 1,
+          "questionRefs": []
+        },
+        {
+          "id": "B",
+          "title": "Short answer",
+          "type": "written",
+          "questionCount": 10,
+          "marksEach": 4,
+          "questionRefs": []
+        },
+        {
+          "id": "C",
+          "title": "Long answer",
+          "type": "written",
+          "questionCount": 3,
+          "marksEach": 10,
+          "questionRefs": []
+        }
+      ]
+    },
+    {
+      "id": "ntc-l7-2068-electronics-paper-2",
+      "title": "NTC Level 7 — 2068 Electronics & Communication",
+      "yearBs": "2068",
+      "paper": "Paper II — Electronics & Communication",
+      "legacy": true,
+      "patternVersion": "pre-2081",
+      "status": "ready-for-transcription",
+      "durationMinutes": 120,
+      "totalMarks": 100,
+      "source": "NTC 2066/2068 old question scan — third-party archive",
+      "sourceUrl": "https://drive.google.com/file/d/1eFyrwIWBrtuODPO_9eSGFbSt0FYMTprR/view?usp=sharing",
+      "notes": "Old pattern: 30 MCQs + 10 short answers + 3 long answers. Current Paper II is fully written. Use this for subject practice only, not current-pattern mocks.",
+      "sections": [
+        {
+          "id": "A",
+          "title": "Objective",
+          "type": "objective",
+          "questionCount": 30,
+          "marksEach": 1,
+          "questionRefs": []
+        },
+        {
+          "id": "B",
+          "title": "Short answer",
+          "type": "written",
+          "questionCount": 10,
+          "marksEach": 4,
+          "questionRefs": []
+        },
+        {
+          "id": "C",
+          "title": "Long answer",
+          "type": "written",
+          "questionCount": 3,
+          "marksEach": 10,
+          "questionRefs": []
+        }
+      ]
+    }
+  ]
+}

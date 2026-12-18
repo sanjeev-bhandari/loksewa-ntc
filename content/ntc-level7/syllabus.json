@@ -1,0 +1,313 @@
+{
+  "exam": "NTC Level 7",
+  "organisation": "Nepal Doorsanchar Company Limited (Nepal Telecom)",
+  "post": "Telecom Engineer (Electronics & Communication)",
+  "competition": "Open and internal",
+  "source_pdf": "design/research/ntc-level7/electronics-syllabus.pdf",
+  "source_url": "https://cms.ntc.net.np/storage/media/S13u1wsKvCZbTN6mblzwZQJ7hdU10XouX5LyBADi.pdf",
+  "approved_date_bs": "2081-10-21",
+  "written_total": 200,
+  "interview_marks": 30,
+  "pass_marks_per_paper": 40,
+  "negative_marking": "20% of the question mark is deducted for each wrong MCQ; no deduction for an unanswered question",
+  "calculator": false,
+  "papers": [
+    {
+      "id": "paper-1",
+      "title": "General Awareness, Management & Institutional Awareness Test",
+      "marks": 100,
+      "pass_marks": 40,
+      "duration": "2 hours 15 minutes",
+      "sections": [
+        {
+          "id": "A",
+          "title": "General Awareness",
+          "type": "objective",
+          "questions": 50,
+          "marks": 50,
+          "time": "45 minutes",
+          "units": [
+            {
+              "id": "1",
+              "title": "General Awareness and Contemporary Issues",
+              "marks": 30,
+              "mcqs": 30,
+              "topics": [
+                "Geography, history and culture of Nepal and the world",
+                "Socio-cultural and economic geography and demography of Nepal",
+                "Major natural resources of Nepal",
+                "Geographical diversity, climate, livelihood and lifestyle",
+                "Major historical events of Nepal and the world",
+                "Notable events, personalities and socio-cultural aspects of ancient, medieval and modern Nepal",
+                "Customs, traditions, values, religions, ethnicity, languages, cultures, arts, literature, music and heritages of Nepal",
+                "Economic indicators: growth, GDP, GNP, per-capita income, remittance, foreign aid and investment",
+                "Infrastructure of development: agriculture, industry, trade, tourism, transport, communication, health and electricity",
+                "Government planning and budgeting; current periodic plan",
+                "Constitution of Nepal; federal, provincial and local government",
+                "UNO, WTO, ITU, WB, ADB, AIIB, SAARC and BIMSTEC",
+                "Public service charter and scope of public services",
+                "Sustainable development, environment, pollution, climate change, biodiversity, demography, urbanisation, science and technology",
+                "Recent advances and achievements in telecommunications",
+                "Major national and international current affairs",
+                "Concept of good governance"
+              ]
+            },
+            {
+              "id": "2",
+              "title": "Mathematics and Statistics",
+              "marks": 20,
+              "mcqs": 20,
+              "topics": [
+                "Arithmetical reasoning, percentage, ratio, average, profit and loss, time and work",
+                "Data interpretation and data verification",
+                "Functions and limits; maxima and minima",
+                "Differentiation and integration",
+                "Straight lines, circles, parabolas, hyperbolas, spheres, cylinders and cones",
+                "Linear differential equations",
+                "Fourier series, Fourier transforms and Fourier integral",
+                "Odd and even functions; Laplace transforms; Taylor series; Z-transforms",
+                "Introduction to statistics; mean, median, mode, dispersion and variance",
+                "Correlation and regression",
+                "Probability, random variables and probability distributions",
+                "Samples and sampling"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "title": "Management and Institutional Awareness Test",
+          "type": "subjective",
+          "marks": 50,
+          "time": "1 hour 30 minutes",
+          "questions": {
+            "short": { "count": 6, "marks_each": 5, "total": 30 },
+            "long": { "count": 2, "marks_each": 10, "total": 20 }
+          },
+          "units": [
+            {
+              "id": "3",
+              "title": "General Management and Marketing",
+              "topics": [
+                "Management: concept and modern approaches",
+                "Motivation, leadership, control, coordination, teamwork and group dynamics",
+                "Management information system",
+                "Corporate and strategic planning and management",
+                "Corporate social responsibility",
+                "Ethics, integrity and responsibility in business and service institutions",
+                "Business strategic planning, marketing process, product planning and marketing programme"
+              ]
+            },
+            {
+              "id": "4",
+              "title": "Project Management and Financial Management",
+              "topics": [
+                "Project life cycle",
+                "Network models: CPM, PERT and Gantt chart",
+                "Project scheduling, resource levelling, project control, cost control and operational budget",
+                "Quality planning, time and cost dimensions, negotiation and project monitoring and evaluation",
+                "Quality management and TQM techniques",
+                "Business and accounting terminology; cost classification and analysis",
+                "Interest, time value of money and engineering economics",
+                "Cost-benefit analysis, risk analysis, investment decisions, demand analysis and sales forecasting",
+                "EIRR and FIRR",
+                "Trial balance, balance sheet, income statement, revenue and capital expenditure",
+                "Budgeting, capitalisation, depreciation and subsidy",
+                "Procurement: FOB, CIF, liquidated damages, letter of credit, insurance, invoice, bid security, performance bond",
+                "Competitive bidding"
+              ]
+            },
+            {
+              "id": "5",
+              "title": "Institutional Knowledge and Related Laws",
+              "topics": [
+                "Nepal Telecom: objectives, organisational structure and working area",
+                "Services and practices followed by Nepal Telecom",
+                "Tariff fixation arrangements",
+                "Nepal Telecommunications Authority: establishment, objectives, functions and role",
+                "Telecommunications in the current national periodic plan",
+                "Relationship of Nepal Telecom with the Government of Nepal and other stakeholders",
+                "Telecommunications Act, 2053 and Telecommunications Regulations, 2054",
+                "Nepal Telecom memorandum and articles of association",
+                "Nepal Telecom employee regulations, 2078: selected chapters",
+                "Nepal Telecom financial regulations, 2071: procurement, planning, budget, asset management",
+                "Companies Act, 2063: incorporation, memorandum, articles and general meeting",
+                "Telecommunications Policy, 2060",
+                "Digital Nepal Framework, 2076",
+                "Information and Communication Technology Policy, 2072",
+                "National Cyber Security Policy, 2080"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paper-2",
+      "title": "Technical Subject (Service Specific)",
+      "marks": 100,
+      "pass_marks": 40,
+      "duration": "3 hours",
+      "sections": [
+        {
+          "id": "A",
+          "title": "Technical Section A",
+          "marks": 50,
+          "questions": {
+            "short": { "count": 2, "marks_each": 5, "total": 10 },
+            "long": { "count": 4, "marks_each": 10, "total": 40 }
+          },
+          "units": [
+            {
+              "id": "1",
+              "title": "Electronic Devices and Circuit",
+              "topics": [
+                "Bipolar transistor switching characteristics",
+                "MOS transistor switching characteristics",
+                "TTL, NMOS and CMOS logic circuits",
+                "Memory: RAM, DRAM, PROM and EPROM",
+                "Operational amplifiers; Butterworth and Chebyshev filters",
+                "A/D converters, adders, arithmetic operations, comparators and parity generators",
+                "Multiplexers and demultiplexers; flip-flops, shift registers, counters and sequence generators",
+                "Power electronics: thyristor-controlled rectifiers; seven-segment displays",
+                "Untuned, push-pull, tuned power and feedback amplifiers",
+                "Bode plot analysis; Wien bridge, tuned LC, resonant and crystal oscillators"
+              ]
+            },
+            {
+              "id": "2",
+              "title": "Electromagnetic Field and Waves",
+              "topics": [
+                "Coulomb's law and electric field intensity",
+                "Electric flux density and Gauss's law",
+                "Maxwell's first equation and applications; divergence theorem",
+                "Energy and potential; Laplace and Poisson equations",
+                "Biot-Savart law; Ampere's circuital law; curl",
+                "Wave motion in free space, perfect dielectric and losses; wave medium",
+                "Skin effect and impedance matching",
+                "Antenna fundamentals, polarisation and radiation from a dipole",
+                "Waveguides and mixers"
+              ]
+            },
+            {
+              "id": "3",
+              "title": "Control System",
+              "topics": [
+                "Open-loop and closed-loop control systems",
+                "System stability and sensitivity",
+                "Transfer functions and responses",
+                "Poles and zeros and their significance",
+                "Root locus method",
+                "Frequency response method"
+              ]
+            },
+            {
+              "id": "4",
+              "title": "Signal Analysis and Processing",
+              "topics": [
+                "Information theory and the Shannon-Hartley law",
+                "Transmission of signals; impulse response and convolution",
+                "Fourier series and Fourier transform",
+                "Unit step, delta, sinc and signum functions; Hilbert transform",
+                "LTI systems; differential and difference equations",
+                "FIR and IIR filters",
+                "Discrete Fourier transform, IDFT, FFT and circular convolution",
+                "Parseval's theorem; energy, power and autocorrelation",
+                "Z-transform"
+              ]
+            },
+            {
+              "id": "5",
+              "title": "Analog and Digital Communications",
+              "topics": [
+                "Difference between analog and digital communication",
+                "Basic communication elements; signal and noise",
+                "AM, DSB-SC, SSB-SC, PM and FM",
+                "Superheterodyne AM and FM receivers",
+                "Digital-to-analog and analog-to-digital conversion",
+                "Sampling theorem and sample-and-hold circuits",
+                "A-law and mu-law companding; quantisation; NRZ, HDB3 and AMI coding",
+                "Error detection and correction; PCM and ADPCM",
+                "Digital modulation: ASK, PSK, FSK, QPSK, MSK and QAM",
+                "Modulation/demodulation circuits, frequency converters, mixers and PLL"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "title": "Technical Section B",
+          "marks": 50,
+          "questions": {
+            "short": { "count": 2, "marks_each": 5, "total": 10 },
+            "long": { "count": 4, "marks_each": 10, "total": 40 }
+          },
+          "units": [
+            {
+              "id": "6",
+              "title": "Telecommunications and Advanced Communications",
+              "topics": [
+                "Evolution of telecommunications and telecom networks",
+                "Transmission media, transmission lines, characteristic impedance and return loss",
+                "Transformers and hybrid circuits; signal and noise measurements; echo and singing",
+                "Space, time, frequency and wavelength division multiplexing",
+                "Erlang B formula and queuing theory",
+                "Data communication and computer networking basics",
+                "Packet, message and circuit switching; X.25, frame relay, TCP/IP, OSI layers",
+                "Telephony and switching functions; electromechanical and stored-program control",
+                "TS, ST, TST and STS switching; No. 5 and No. 7 signalling",
+                "ISDN, B-ISDN, ATM, PDH/SDH, DSL, radar and navigation systems",
+                "Numbering, routing and charging plans",
+                "UMTS, IMT-2000, NGN, MPLS, RTP, VoIP, IP/PSTN, IN and GIS basics"
+              ]
+            },
+            {
+              "id": "7",
+              "title": "Optical and Wireless Communication",
+              "topics": [
+                "Total internal reflection and Snell's law",
+                "Optical fibre types, properties and transmission",
+                "Optical transmitters, receivers, splices, connectors and couplers",
+                "Fibre-optic networks, optical switching and submarine cables",
+                "Wireless evolution from 1G to 5G",
+                "Propagation theory, LOS/NLOS models, Okumura-Hata model",
+                "GMSK, OQPSK, BPSK; FDMA, TDMA and CDMA",
+                "GSM, 4G LTE, CDMA and WiMAX",
+                "Satellite communication fundamentals, stabilisation, tracking, orbits and spectrum",
+                "Satellite propagation, antennas, earth stations, Kepler's laws, SNR and interference"
+              ]
+            },
+            {
+              "id": "8",
+              "title": "Basic Electricity",
+              "topics": [
+                "Circuit elements, series and parallel circuits",
+                "Resistance, resistivity, Ohm's law and Kirchhoff's laws",
+                "Single-phase and three-phase circuit analysis",
+                "Measurement of current, voltage, power, energy and insulation resistance",
+                "Primary and secondary cells; series/parallel cells; star-delta connections",
+                "Fundamentals of transformers, generators and induction motors",
+                "Electrical shock hazards, earthing and shielding for telecom equipment",
+                "Lightning protection"
+              ]
+            },
+            {
+              "id": "9",
+              "title": "Information and Communications Technology",
+              "topics": [
+                "Computer architecture",
+                "Microprocessor fundamentals",
+                "Microcomputer systems and bus structure",
+                "Main, auxiliary, virtual and cache memory",
+                "I/O devices; parallel and serial interfaces; RS-232",
+                "Flow charts, algorithms, variables, constants, data types, arithmetic expressions and arrays",
+                "Cloud computing",
+                "Internet technology"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="paper">#F3EFE5</color>
+    <color name="paper_night">#11171D</color>
+    <color name="ink">#17212B</color>
+    <color name="brand">#AE2337</color>
+</resources>
